@@ -3,15 +3,7 @@ from socket import socket, AF_INET, SOCK_STREAM
 from pygame import *
 from threading import Thread
 from random import randint
-from menu import ConnectWindow
 
-
-win = ConnectWindow()
-win.mainloop()
-
-name = win.name
-port = win.port
-host = win.host
 sock = socket(AF_INET, SOCK_STREAM)
 sock.connect((host, port))
 my_data = list(map(int, sock.recv(64).decode().strip().split(',')))
